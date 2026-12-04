@@ -66,6 +66,7 @@ class SleepForm(forms.ModelForm):
         return hours
 
 
+
 class ProfileForm(forms.ModelForm):
 
     class Meta:
@@ -87,7 +88,10 @@ class ProfileForm(forms.ModelForm):
         goal = cleaned_data.get("fitness_goal")
         unit = cleaned_data.get("fitness_goal_unit")
         goal_type = cleaned_data.get("fitness_goal_type")
+
         study_goal = cleaned_data.get("study_goal")
+        study_unit = cleaned_data.get("study_goal_unit")
+        study_type = cleaned_data.get("study_goal_type")
 
         # Fitness goal must be greater than zero
         if goal is not None and goal <= 0:
@@ -103,37 +107,67 @@ class ProfileForm(forms.ModelForm):
                 "Your study goal must be greater than zero."
             )
 
-        if goal is None or unit is None or goal_type is None:
-            return cleaned_data
-
         # Fitness maximum limits
-        if unit == "hours":
+        if goal is not None and unit is not None and goal_type is not None:
 
-            if goal_type == "daily" and goal > 12:
-                self.add_error(
-                    "fitness_goal",
-                    "Your daily fitness goal cannot be more than 12 hours."
-                )
+            if unit == "hours":
 
-            elif goal_type == "weekly" and goal > 40:
-                self.add_error(
-                    "fitness_goal",
-                    "Your weekly fitness goal cannot be more than 40 hours."
-                )
+                if goal_type == "daily" and goal > 12:
+                    self.add_error(
+                        "fitness_goal",
+                        "Your daily fitness goal cannot be more than 12 hours."
+                    )
 
-        elif unit == "minutes":
+                elif goal_type == "weekly" and goal > 40:
+                    self.add_error(
+                        "fitness_goal",
+                        "Your weekly fitness goal cannot be more than 40 hours."
+                    )
 
-            if goal_type == "daily" and goal > 720:
-                self.add_error(
-                    "fitness_goal",
-                    "Your daily fitness goal cannot be more than 720 minutes."
-                )
+            elif unit == "minutes":
 
-            elif goal_type == "weekly" and goal > 2400:
-                self.add_error(
-                    "fitness_goal",
-                    "Your weekly fitness goal cannot be more than 2400 minutes."
-                )
+                if goal_type == "daily" and goal > 720:
+                    self.add_error(
+                        "fitness_goal",
+                        "Your daily fitness goal cannot be more than 720 minutes."
+                    )
+
+                elif goal_type == "weekly" and goal > 2400:
+                    self.add_error(
+                        "fitness_goal",
+                        "Your weekly fitness goal cannot be more than 2400 minutes."
+                    )
+
+        # Study maximum limits
+        if study_goal is not None and study_unit is not None and study_type is not None:
+
+            if study_unit == "hours":
+
+                if study_type == "daily" and study_goal > 12:
+                    self.add_error(
+                        "study_goal",
+                        "Your daily study goal cannot be more than 12 hours."
+                    )
+
+                elif study_type == "weekly" and study_goal > 40:
+                    self.add_error(
+                        "study_goal",
+                        "Your weekly study goal cannot be more than 40 hours."
+                    )
+
+            elif study_unit == "minutes":
+
+                if study_type == "daily" and study_goal > 720:
+                    self.add_error(
+                        "study_goal",
+                        "Your daily study goal cannot be more than 720 minutes."
+                    )
+
+                elif study_type == "weekly" and study_goal > 2400:
+                    self.add_error(
+                        "study_goal",
+                        "Your weekly study goal cannot be more than 2400 minutes."
+                    )
 
         return cleaned_data
 
@@ -155,6 +189,7 @@ class ProfileForm(forms.ModelForm):
             )
 
         return goal
+
 
 class FitnessForm(forms.ModelForm):
 
